@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: #E2E8F0;
+  --color-input: #E2E8F0;
+  --color-ring: #2563EB;
+  --color-background: #F7F5F0; /* Light warm brown/beige tint */
+  --color-foreground: #2A2421; /* Softer dark brown text */
+  
+  --color-primary: #8B5A2B; /* Changed primary to a warm brown accent if desired, or keep blue. Actually, let's keep the accent colors but make them warmer or just change the background. Let's keep primary blue as it is healthcare, but just change the background and cards. */
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-secondary: #14B8A6;
+  --color-secondary-foreground: #FFFFFF;
+  
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  
+  --color-accent: #F0EBE1;
+  --color-accent-foreground: #2A2421;
+
+  --color-card: #FCFBF8; /* Off-white warm tint for cards */
+  --color-card-foreground: #2A2421;
+
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  
+  --color-severity-1: #10B981;
+  --color-severity-2: #3B82F6;
+  --color-severity-3: #F59E0B;
+  --color-severity-4: #F97316;
+  --color-severity-5: #EF4444;
+
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@layer base {
+  *, ::before, ::after {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-primary;
+    background-image: radial-gradient(circle at top right, rgba(139, 90, 43, 0.03) 0%, transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(205, 133, 63, 0.03) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-white/40 shadow-sm transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply shadow-md border-white/60 bg-card/90;
+  }
+  
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full transition-colors hover:bg-slate-300;
+  }
+}
